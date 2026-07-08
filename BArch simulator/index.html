@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="theme-color" content="#1a5276">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="BArch Sim">
+  <link rel="manifest" href="manifest.json">
+  <title>BArch Simulator — 建筑生模拟器</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div id="game-container">
+    <p style="padding:40px;text-align:center;color:#555;">加载中……</p>
+  </div>
+
+  <script src="data/names.js"></script>
+  <script src="data/npcs.js"></script>
+  <script src="data/scenes_intro.js"></script>
+  <script src="data/scenes_y1.js"></script>
+  <script src="data/scenes_y2.js"></script>
+  <script src="data/scenes_y3.js"></script>
+  <script src="data/scenes_y4.js"></script>
+  <script src="data/scenes_y5.js"></script>
+  <script src="data/scenes_finale.js"></script>
+  <script src="data/data.js"></script>
+  <script src="engine/core.js"></script>
+  <script src="engine/renderer.js"></script>
+  <script src="modes/menu.js"></script>
+  <script src="modes/character.js"></script>
+  <script src="modes/text.js"></script>
+  <script src="modes/savemanager.js"></script>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      if (!window.GAME_DATA || !window.GAME_DATA.scenes || !window.GAME_DATA.scenes.length) {
+        document.getElementById("game-container").innerHTML =
+          '<p style="padding:40px;text-align:center;color:#c0392b;">数据加载失败。请确认 data/ 目录下的数据文件存在且格式正确。</p>';
+        return;
+      }
+      const menu = new MenuMode();
+      menu.start("game-container");
+    });
+  </script>
+  <script>
+    if ("serviceWorker" in navigator) {
+      navigator.serviceWorker.register("./sw.js");
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,1017 @@
+/* style.css — BArch Simulator 样式
+   主色调：蓝图蓝 #1a5276 / 牛皮纸 #f5deb3 / 墨线黑 #2c2c2c */
+
+:root {
+  --blue: #1a5276;
+  --blue-light: #2980b9;
+  --paper: #f5deb3;
+  --paper-light: #faf3e3;
+  --ink: #2c2c2c;
+  --ink-light: #555;
+  --red: #c0392b;
+  --green: #27ae60;
+  --gold: #b8860b;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: "Noto Serif SC", "Songti SC", "SimSun", "STSong", serif;
+  background: #1a1a2e;
+  color: var(--ink);
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-image:
+    linear-gradient(45deg, #1a1a2e 25%, #16213e 25%, #16213e 50%, #1a1a2e 50%, #1a1a2e 75%, #16213e 75%);
+  background-size: 20px 20px;
+}
+
+/* ========== 主容器 ========== */
+
+#game-container {
+  width: 100%;
+  max-width: 720px;
+  min-height: 90vh;
+  background: var(--paper-light);
+  border: 3px solid var(--ink);
+  box-shadow: 8px 8px 0 rgba(0,0,0,0.3);
+  position: relative;
+  overflow: hidden;
+}
+
+#game-container::before {
+  content: "";
+  position: absolute;
+  top: 8px; left: 8px; right: 8px; bottom: 8px;
+  border: 1px solid rgba(44,44,44,0.15);
+  pointer-events: none;
+}
+
+/* ========== 状态栏 ========== */
+
+.status-bar {
+  background: var(--ink);
+  color: var(--paper);
+  padding: 10px 20px;
+  font-size: 0.9rem;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.status-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.status-info {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  font-size: 0.8rem;
+}
+
+.status-balance { color: var(--gold); }
+.status-mood { color: #ddd; }
+
+.status-tag {
+  display: inline-block;
+  padding: 1px 8px;
+  border-radius: 3px;
+  font-size: 0.75rem;
+  font-weight: bold;
+}
+
+.status-exhaustion, .status-low_mood, .status-tight_money { background: var(--gold); color: #fff; }
+.status-breakdown_physical, .status-broke { background: var(--red); color: #fff; }
+.status-crisis, .status-genius_mad { background: #8e44ad; color: #fff; }
+.status-burnout, .status-design_lost { background: var(--red); color: #fff; animation: blink 0.5s infinite; }
+.status-social_star { background: var(--blue-light); color: #fff; }
+.status-dual_master { background: var(--green); color: #fff; }
+
+@keyframes blink { 50% { opacity: 0.5; } }
+
+/* ========== 场景区 ========== */
+
+.scene-area {
+  padding: 30px 24px 20px;
+  min-height: 200px;
+  line-height: 2;
+  font-size: 1.05rem;
+  transition: background 0.5s;
+  background: var(--paper-light);
+}
+
+.scene-title {
+  color: var(--blue);
+  border-bottom: 2px solid var(--blue);
+  padding-bottom: 8px;
+  margin-bottom: 16px;
+  font-size: 1.2rem;
+}
+
+.scene-text {
+  white-space: pre-line;
+}
+
+.narrative-result {
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: 1px dashed var(--ink-light);
+  color: var(--ink-light);
+  font-style: italic;
+}
+
+.error-message {
+  color: var(--red);
+  padding: 20px;
+  text-align: center;
+  font-size: 1rem;
+}
+
+.mood-\u7126\u707c { background: #ffe8e8; }
+.mood-\u70ed\u95f9 { background: #fff8e1; }
+.mood-\u6b63\u5f0f { background: #e8f0fe; }
+.mood-\u5b89\u9759 { background: #e8f5e9; }
+.mood-\u9633\u5149 { background: #fffde7; }
+.mood-\u63a2\u7d22 { background: #e8eaf6; }
+.mood-\u7126\u8651 { background: #fce4ec; }
+.mood-\u7d27\u5f20 { background: #f3e5f5; }
+
+/* ========== 选项按钮 ========== */
+
+.choices-area {
+  padding: 0 24px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.choice-btn {
+  display: block;
+  width: 100%;
+  text-align: left;
+  padding: 12px 16px;
+  font-family: inherit;
+  font-size: 1rem;
+  color: var(--ink);
+  background: #fff;
+  border: 2px solid var(--ink-light);
+  border-radius: 0;
+  cursor: pointer;
+  transition: all 0.2s;
+  line-height: 1.6;
+}
+
+.choice-btn:hover:not(:disabled) {
+  border-color: var(--blue);
+  background: #f0f6ff;
+  transform: translateX(4px);
+}
+
+.continue-btn {
+  text-align: center;
+  background: var(--paper);
+  border-color: var(--blue);
+  color: var(--blue);
+  font-weight: bold;
+  animation: fadeInUp 0.4s ease;
+}
+
+.continue-btn:hover {
+  background: var(--blue);
+  color: #fff;
+  transform: none;
+}
+
+.choice-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  background: #eee;
+}
+
+.choice-label {
+  display: inline-block;
+  width: 24px;
+  height: 24px;
+  line-height: 24px;
+  text-align: center;
+  background: var(--ink);
+  color: var(--paper);
+  margin-right: 8px;
+  border-radius: 50%;
+  font-size: 0.85rem;
+  font-weight: bold;
+}
+
+.choice-lock {
+  color: var(--red);
+  font-size: 0.8rem;
+  margin-left: 8px;
+}
+
+/* ========== 微行动按钮 ========== */
+
+.micro-area {
+  padding: 8px 24px 12px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  border-top: 1px dashed #ccc;
+}
+
+.micro-label {
+  width: 100%;
+  font-size: 0.85rem;
+  color: var(--ink-light);
+  margin-bottom: 4px;
+}
+
+.micro-btn {
+  padding: 6px 14px;
+  font-family: inherit;
+  font-size: 0.85rem;
+  color: var(--ink-light);
+  background: #fff;
+  border: 1px solid #ccc;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+
+.micro-btn:hover:not(:disabled) {
+  background: var(--paper);
+  border-color: var(--blue);
+}
+
+.micro-btn.disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+  text-decoration: line-through;
+}
+
+.micro-btn.skip {
+  border-style: dashed;
+  color: var(--ink-light);
+  margin-left: auto;
+}
+
+/* ========== 属性栏 ========== */
+
+.attr-bar {
+  padding: 12px 24px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.attr-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.attr-label {
+  width: 40px;
+  font-size: 0.8rem;
+  color: var(--ink-light);
+  text-align: right;
+  flex-shrink: 0;
+}
+
+.attr-bar-bg {
+  flex: 1;
+  height: 10px;
+  background: #ddd;
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.attr-bar-fill {
+  height: 100%;
+  border-radius: 2px;
+  transition: width 0.4s ease;
+}
+
+.attr-bar-fill.high { background: var(--green); }
+.attr-bar-fill.mid { background: var(--blue-light); }
+.attr-bar-fill.low { background: var(--red); }
+
+.attr-val {
+  width: 30px;
+  font-size: 0.8rem;
+  color: var(--ink);
+  text-align: center;
+  flex-shrink: 0;
+  font-weight: bold;
+}
+
+/* ========== 主菜单 ========== */
+
+.menu-screen {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 80vh;
+  padding: 40px 24px;
+  text-align: center;
+}
+
+.menu-logo {
+  margin-bottom: 40px;
+}
+
+.menu-icon {
+  font-size: 4rem;
+  margin-bottom: 16px;
+}
+
+.menu-title {
+  font-size: 2rem;
+  color: var(--blue);
+  letter-spacing: 4px;
+  margin-bottom: 12px;
+}
+
+.menu-subtitle {
+  font-size: 0.95rem;
+  color: var(--ink-light);
+  letter-spacing: 1px;
+}
+
+.menu-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 240px;
+  margin-bottom: 32px;
+}
+
+.menu-btn {
+  display: block;
+  width: 100%;
+  padding: 12px 20px;
+  font-family: inherit;
+  font-size: 1.05rem;
+  color: var(--ink);
+  background: #fff;
+  border: 2px solid var(--ink-light);
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.menu-btn:hover {
+  border-color: var(--blue);
+  background: #f0f6ff;
+}
+
+.menu-btn.primary {
+  background: var(--blue);
+  color: #fff;
+  border-color: var(--blue);
+}
+
+.menu-btn.primary:hover {
+  background: var(--blue-light);
+  border-color: var(--blue-light);
+}
+
+.menu-version {
+  font-size: 0.8rem;
+  color: #aaa;
+}
+
+/* ========== 存档管理 ========== */
+
+.saves-list {
+  width: 100%;
+  max-width: 400px;
+  margin-bottom: 24px;
+}
+
+.save-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px;
+  background: #fff;
+  border: 1px solid #ddd;
+  margin-bottom: 6px;
+  font-size: 0.85rem;
+}
+
+.save-slot {
+  font-weight: bold;
+  color: var(--blue);
+  white-space: nowrap;
+}
+
+.save-info {
+  flex: 1;
+  color: var(--ink-light);
+  font-size: 0.8rem;
+}
+
+.save-delete-btn {
+  padding: 4px 12px;
+  font-family: inherit;
+  font-size: 0.8rem;
+  color: var(--red);
+  background: none;
+  border: 1px solid var(--red);
+  cursor: pointer;
+  transition: all 0.15s;
+}
+
+.save-delete-btn:hover {
+  background: var(--red);
+  color: #fff;
+}
+
+.save-action-btn {
+  padding: 4px 12px;
+  font-family: inherit;
+  font-size: 0.8rem;
+  background: none;
+  cursor: pointer;
+  transition: all 0.15s;
+  white-space: nowrap;
+}
+
+.save-action-btn.load-btn {
+  color: var(--blue);
+  border: 1px solid var(--blue);
+}
+
+.save-action-btn.load-btn:hover {
+  background: var(--blue);
+  color: #fff;
+}
+
+.save-action-btn.save-btn {
+  color: var(--green);
+  border: 1px solid var(--green);
+}
+
+.save-action-btn.save-btn:hover {
+  background: var(--green);
+  color: #fff;
+}
+
+.saves-empty {
+  color: #aaa;
+  padding: 20px;
+  font-size: 0.95rem;
+}
+
+/* ========== 角色创建 ========== */
+
+.char-screen {
+  padding: 30px 24px;
+  min-height: 80vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.char-title {
+  text-align: center;
+  color: var(--blue);
+  font-size: 1.3rem;
+  border-bottom: 2px solid var(--blue);
+  padding-bottom: 12px;
+  margin-bottom: 24px;
+}
+
+.char-section {
+  margin-bottom: 24px;
+}
+
+.char-label {
+  font-size: 0.9rem;
+  color: var(--ink-light);
+  margin-bottom: 10px;
+}
+
+.bg-cards {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.bg-card {
+  padding: 14px 18px;
+  background: #fff;
+  border: 2px solid #ddd;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.bg-card:hover {
+  border-color: var(--blue-light);
+  background: #f0f6ff;
+}
+
+.bg-card.selected {
+  border-color: var(--blue);
+  background: #e8f0fe;
+}
+
+.bg-card-name {
+  font-size: 1.05rem;
+  font-weight: bold;
+  color: var(--ink);
+  margin-bottom: 4px;
+}
+
+.bg-card-bonus {
+  font-size: 0.85rem;
+  color: var(--green);
+  margin-bottom: 2px;
+}
+
+.bg-card-income {
+  font-size: 0.8rem;
+  color: var(--gold);
+}
+
+.char-input {
+  display: block;
+  width: 100%;
+  max-width: 300px;
+  padding: 10px 14px;
+  font-family: inherit;
+  font-size: 1.1rem;
+  color: var(--ink);
+  background: #fff;
+  border: 2px solid #ddd;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.char-input:focus {
+  border-color: var(--blue);
+}
+
+.char-actions {
+  display: flex;
+  gap: 12px;
+  margin-top: auto;
+  padding-top: 24px;
+}
+
+.char-actions .menu-btn {
+  flex: 1;
+}
+
+/* ========== 微行动触发按钮 ========== */
+
+.micro-trigger-btn {
+  display: block;
+  width: 100%;
+  padding: 8px 16px;
+  font-family: inherit;
+  font-size: 0.9rem;
+  color: var(--blue);
+  background: #e8f0fe;
+  border: 1px dashed var(--blue);
+  cursor: pointer;
+  transition: all 0.15s;
+}
+
+.micro-trigger-btn:hover {
+  background: #d0e4fc;
+}
+
+/* ========== 弹窗 ========== */
+
+.modal-overlay {
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(0,0,0,0.5);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+}
+
+.modal-card {
+  background: var(--paper-light);
+  border: 2px solid var(--ink);
+  box-shadow: 6px 6px 0 rgba(0,0,0,0.3);
+  padding: 24px;
+  width: 90%;
+  max-width: 400px;
+  max-height: 80vh;
+  overflow-y: auto;
+}
+
+.modal-title {
+  color: var(--blue);
+  font-size: 1.1rem;
+  border-bottom: 2px solid var(--blue);
+  padding-bottom: 8px;
+  margin-bottom: 8px;
+}
+
+.modal-hint {
+  font-size: 0.8rem;
+  color: var(--ink-light);
+  margin-bottom: 16px;
+}
+
+.modal-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 12px;
+}
+
+.modal-micro-btn {
+  display: block;
+  width: 100%;
+  padding: 10px 14px;
+  font-family: inherit;
+  font-size: 0.95rem;
+  color: var(--ink);
+  background: #fff;
+  border: 1px solid #ccc;
+  cursor: pointer;
+  text-align: left;
+  transition: all 0.15s;
+}
+
+.modal-micro-btn:hover:not(:disabled) {
+  background: var(--paper);
+  border-color: var(--blue);
+}
+
+.modal-micro-btn.disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+  text-decoration: line-through;
+}
+
+.modal-skip-btn {
+  display: block;
+  width: 100%;
+  padding: 10px 14px;
+  font-family: inherit;
+  font-size: 0.95rem;
+  color: var(--ink-light);
+  background: none;
+  border: 1px dashed #999;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+
+.modal-skip-btn:hover {
+  color: var(--ink);
+  border-color: var(--ink-light);
+}
+
+/* ========== 状态栏菜单按钮 ========== */
+
+.status-menu-btn {
+  padding: 4px 12px;
+  font-family: inherit;
+  font-size: 0.8rem;
+  color: var(--paper);
+  background: var(--blue);
+  border: 1px solid var(--paper);
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.status-menu-btn:hover {
+  background: var(--blue-light);
+}
+
+/* ========== 结局画面 ========== */
+
+.ending-screen {
+  margin-top: 24px;
+  padding: 32px 24px;
+  text-align: center;
+  border-top: 3px double var(--ink);
+}
+
+.ending-title {
+  font-size: 1.8rem;
+  color: var(--blue);
+  letter-spacing: 4px;
+  margin-bottom: 8px;
+}
+
+.ending-subtitle {
+  font-size: 1rem;
+  color: var(--ink-light);
+  margin-bottom: 32px;
+}
+
+.ending-summary {
+  text-align: left;
+  max-width: 360px;
+  margin: 0 auto 32px;
+}
+
+.ending-summary h4 {
+  color: var(--blue);
+  font-size: 1rem;
+  border-bottom: 1px solid #ddd;
+  padding-bottom: 8px;
+  margin-bottom: 16px;
+  text-align: center;
+}
+
+.ending-stat {
+  display: flex;
+  justify-content: space-between;
+  padding: 6px 0;
+  font-size: 0.95rem;
+}
+
+.ending-stat-label {
+  color: var(--ink-light);
+}
+
+.ending-stat-val {
+  color: var(--ink);
+  font-weight: bold;
+}
+
+/* ========== 录取通知书动画 ========== */
+
+.admission-screen {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 80vh;
+  padding: 40px 24px;
+  text-align: center;
+  cursor: pointer;
+  user-select: none;
+}
+
+.admission-envelope {
+  font-size: 5rem;
+  margin-bottom: 20px;
+  transition: transform 0.4s ease, opacity 0.4s ease;
+}
+
+.admission-envelope.opened {
+  transform: scale(1.2) rotate(-5deg);
+  opacity: 0;
+}
+
+.admission-hint {
+  font-size: 0.9rem;
+  color: var(--ink-light);
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 0.6; }
+  50% { opacity: 1; }
+}
+
+.admission-letter {
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  animation: fadeInUp 0.6s ease;
+}
+
+.admission-letter.visible {
+  display: flex;
+}
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.admission-seal {
+  font-size: 2rem;
+  margin-bottom: 16px;
+}
+
+.admission-school-name {
+  font-size: 1.6rem;
+  color: var(--blue);
+  font-weight: bold;
+  letter-spacing: 2px;
+  margin-bottom: 8px;
+}
+
+.admission-tier-label {
+  font-size: 0.95rem;
+  color: var(--gold);
+  margin-bottom: 24px;
+  padding: 4px 16px;
+  border: 1px solid var(--gold);
+  display: inline-block;
+}
+
+.admission-player-name {
+  font-size: 1.1rem;
+  color: var(--ink);
+  margin-bottom: 4px;
+}
+
+.admission-greeting {
+  font-size: 0.9rem;
+  color: var(--ink-light);
+  margin-bottom: 32px;
+}
+
+.admission-continue-btn {
+  padding: 12px 32px;
+  font-family: inherit;
+  font-size: 1.05rem;
+  color: #fff;
+  background: var(--blue);
+  border: none;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.admission-continue-btn:hover {
+  background: var(--blue-light);
+}
+
+/* ========== 状态栏按钮组 ========== */
+
+.status-slot {
+  font-size: 0.8rem;
+  color: var(--gold);
+  margin-left: 8px;
+}
+
+.status-btns {
+  display: flex;
+  gap: 6px;
+}
+
+/* ========== 回合结算弹窗 ========== */
+
+.summary-overlay {
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.summary-overlay.visible {
+  opacity: 1;
+}
+
+.summary-card {
+  background: var(--paper-light);
+  border: 2px solid var(--ink);
+  box-shadow: 6px 6px 0 rgba(0,0,0,0.3);
+  padding: 28px 24px 20px;
+  width: 90%;
+  max-width: 360px;
+  text-align: center;
+  transform: translateY(20px);
+  opacity: 0;
+  transition: all 0.35s ease;
+}
+
+.summary-card.visible {
+  transform: translateY(0);
+  opacity: 1;
+}
+
+.summary-title {
+  color: var(--blue);
+  font-size: 1.2rem;
+  border-bottom: 2px solid var(--blue);
+  padding-bottom: 10px;
+  margin-bottom: 16px;
+}
+
+.summary-diff {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 20px;
+}
+
+.diff-line {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 6px 12px;
+  font-size: 0.95rem;
+  opacity: 0;
+  animation: diffSlideIn 0.4s ease forwards;
+}
+
+.diff-line:nth-child(1) { animation-delay: 0.05s; }
+.diff-line:nth-child(2) { animation-delay: 0.1s; }
+.diff-line:nth-child(3) { animation-delay: 0.15s; }
+.diff-line:nth-child(4) { animation-delay: 0.2s; }
+.diff-line:nth-child(5) { animation-delay: 0.25s; }
+.diff-line:nth-child(6) { animation-delay: 0.3s; }
+.diff-line:nth-child(7) { animation-delay: 0.35s; }
+
+@keyframes diffSlideIn {
+  from { opacity: 0; transform: translateX(-10px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+.diff-up {
+  background: #e8f5e9;
+  border-left: 3px solid var(--green);
+}
+
+.diff-down {
+  background: #fce4ec;
+  border-left: 3px solid var(--red);
+}
+
+.diff-label {
+  color: var(--ink-light);
+  font-weight: bold;
+}
+
+.diff-up .diff-val {
+  color: var(--green);
+  font-weight: bold;
+}
+
+.diff-down .diff-val {
+  color: var(--red);
+  font-weight: bold;
+}
+
+.summary-btn {
+  display: inline-block;
+  padding: 10px 40px;
+  font-family: inherit;
+  font-size: 1rem;
+  color: #fff;
+  background: var(--blue);
+  border: none;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.summary-btn:hover {
+  background: var(--blue-light);
+}
+
+/* ========== 存档槽位按钮 ========== */
+
+.slot-btn {
+  display: block;
+  width: 100%;
+  padding: 12px 14px;
+  font-family: inherit;
+  font-size: 0.95rem;
+  color: var(--ink);
+  background: #fff;
+  border: 1px solid #ccc;
+  cursor: pointer;
+  text-align: left;
+  transition: all 0.15s;
+}
+
+.slot-btn:hover {
+  background: var(--paper);
+  border-color: var(--blue);
+}
+
+/* ========== 场景切换动画 ========== */
+
+.scene-transition-out {
+  opacity: 0;
+  transform: translateY(-8px);
+  transition: all 0.3s ease;
+}
+
+.scene-transition-in {
+  animation: sceneFadeIn 0.4s ease;
+}
+
+@keyframes sceneFadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ========== 响应式 ========== */
+
+@media (max-width: 480px) {
+  #game-container {
+    max-width: 100%;
+    min-height: 100vh;
+    border: none;
+    box-shadow: none;
+  }
+  .scene-area { padding: 20px 16px; font-size: 0.95rem; }
+  .choices-area { padding: 0 16px 12px; }
+  .attr-bar { padding: 12px 16px 20px; }
+}
